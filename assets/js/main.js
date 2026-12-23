@@ -14,19 +14,19 @@ const publications = [
   {
     year: '2026',
     image: 'assets/img/aaai.jpg',
-    title: 'Every Head Counts: VLM Attention Recovery Under Domain Shift',
+    title: 'Every Head Counts: Mask-Alignment Calibration for Semantic Recovery Under Domain Shift',
     authors: '<b>Nicolò Vacis</b>, Zhu Wang, Yuyao Yang, Giovanni Vaccarino, Sathya N. Ravi',
     status: 'Accepted at AAAI 2027',
     stage: 'accepted',
     abstract: 'Vision-language models (VLMs) encode semantic knowledge that transfers across domains, yet their raw attention provides unreliable spatial evidence due to sharp variation in grounding quality across heads. Existing training-free attention extractors typically average all heads uniformly or retain a top-k subset, which can respectively mix noisy signals or discard complementary cues. We introduce mask-alignment calibration, a training-free method that estimates a signed continuous weight for every layer-head pair in closed form based on its separation of labeled class regions from the background. The resulting class-agnostic weight matrix aggregates frozen VLM attention into class-conditioned softmaps, keeping weak but correctly grounded heads rather than discarding them. To evaluate these softmaps as a transferable spatial prior, we use them for VLM-guided semantic recovery under domain shift, with no target-domain recalibration. Specifically, we propose to use the calibrated anchors to identify likely class locations, and a frozen base segmenter’s features expand them into regions while the models remain unchanged. Across eleven datasets, our calibration achieves the best aggregate results across softmap metrics and leads to significant improvements in downstream segmentation tasks. Applied to frozen segmenters, it improves performance under adverse conditions across five diverse bases, and the same prior raises panoptic segmentation quality. These results show that mask-aligned head weighting provides reusable spatial evidence across domains, VLM backbones, segmenters, and multiple downstream applications.'
   },
   {
-    year: '2025',
+    year: '2026',
     image: 'assets/img/flame.jpg',
     title: 'FLAME: A Deployable Framework for Layer-wise Automatic Mixed-Precision Quantization on Embedded Devices',
-    authors: 'Greta Corti, Matteo Vitali, Vittorio Palladino, <b>Nicolò Vacis</b>, Luca Merigo, Sara Pidò, Matteo Matteucci',
-    status: 'Under review · ACM Transactions on Embedded Computing Systems (TECS)',
-    stage: 'review',
+    authors: 'Greta Corti, Matteo Vitali, <b>Nicolò Vacis</b>, Vittorio Palladino, Luca Merigo, Sara Pidò, Matteo Matteucci',
+    status: 'Accepted at ACM Transactions on Mathematical Software (TOMS)',
+    stage: 'accepted',
     abstract: 'Deploying deep neural networks on resource-constrained embedded devices requires models that are both accurate and efficient in memory footprint and compute cost. Uniform INT8 quantization is simple and widely supported by embedded inference toolchains, but it can degrade accuracy beyond acceptable limits for tasks sensitive to low-precision arithmetic. Mixed-precision quantization can recover accuracy by assigning different precisions to different layers, but it introduces a combinatorial search problem, and many existing methods require retraining or lack a complete path to deployment. We introduce FLAME, a training-free ONNX-based framework for automatic mixed-precision quantization targeting embedded deployment. Given a pretrained PyTorch model, FLAME converts it to ONNX, estimates layer-wise sensitivity via statistical distances between FP32 and INT8 activations, and applies a genetic algorithm guided by a sigmoid-gated fitness function over task performance, model size, and CPU-measured inference time. We validate FLAME on YOLOv8n-Pose, MobileNetV2, and DeepLabV3, and deploy selected configurations on STM32N6 and GAP9. Results show that FLAME recovers much of the accuracy lost under uniform INT8 quantization while preserving significant compression and exposing practical deployment trade-offs on real hardware.'
   },
   {
